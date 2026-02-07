@@ -1,14 +1,14 @@
 % main.tex
 
-\documentclass[9pt, twoside]{article}
+\documentclass[9pt, twoside]{book}
 
 \usepackage{geometry}
 \geometry{
     paperwidth=99mm,
     paperheight=210mm,
-    inner=12mm,
-    outer=4mm,
-    top=4mm,
+    inner=16mm,
+    outer=6mm,
+    top=6mm,
     bottom=16mm
 }
 
@@ -66,6 +66,12 @@
 
 \usepackage{titlesec}
 
+\titleformat{\chapter}
+  {\centering\Huge\bfseries}
+  {}            % ← 不显示 Chapter X
+  {0pt}
+  {}
+
 \titleformat{\section}
   {\vspace{-1.75ex}\centering\Large\bfseries}
   {}
@@ -115,8 +121,6 @@
 
 % ===============封面===============
 
-\pagenumbering{gobble} % 禁用页码
-
 \begin{titlepage}
   \centering
   \vspace*{2cm}
@@ -139,14 +143,13 @@
 
 \end{titlepage}
 
-\cleardoublepage
-
 % ===============目录===============
 
-\pagenumbering{roman} % 页码重置为阿拉伯数字
-\setcounter{page}{1}   % 从第1页开始编号
+\frontmatter
+\pagestyle{plain}
 
-\section{目录}
+\chapter*{目录}
+\addcontentsline{toc}{chapter}{目录}
 % NOTE: 为了将页数凑成4的倍数 目录可以隐藏
 \tableofcontents % 添加目录
 
@@ -154,30 +157,27 @@
 
 \newpage
 % 参与者头像合影
-\section{主要贡献者}
+\chapter*{主要贡献者}
+\addcontentsline{toc}{chapter}{主要贡献者}
 {\vspace{-2ex} \centering \small(2024年起, 按首次收录时间排序) \par}
 \hspace{1em}
-
 \input{avatars}
-
-\cleardoublepage
 
 % ===============正文===============
 
-\pagenumbering{arabic} % 页码重置为阿拉伯数字
-\setcounter{page}{1}   % 从第1页开始编号
+\mainmatter
 
-\section{2024}
+\chapter{2024}
 % \input{2024}
 \input{2024_12}
 
 % \newpage
-% \section{2025}
+% \chapter{2025}
 % % \input{2025}
 
-\cleardoublepage
-
 % ===============封底===============
+
+\backmatter
 
 %  封底内侧（左页，必须空白 & 无页码）
 \thispagestyle{empty}
