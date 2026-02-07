@@ -1,8 +1,18 @@
 % main.tex
 
-\documentclass[a4paper, 9pt, twoside]{article}
-\usepackage[inner=0.2in, outer=0.2in, top=0.2in, bottom=0.6in]{geometry}
-\geometry{papersize={99mm, 210mm}}        % 定义 DL 尺寸
+\documentclass[9pt, twoside]{article}
+
+\usepackage{geometry}
+\geometry{
+    paperwidth=99mm,
+    paperheight=210mm,
+    inner=12mm,
+    outer=4mm,
+    top=4mm,
+    bottom=16mm
+}
+
+\usepackage{emptypage}
 
 % 字体设置
 
@@ -92,7 +102,6 @@
 }
 
 % 聊天记录样式
-
 \usepackage{chat-history}
 
 
@@ -102,7 +111,7 @@
 \begin{document}
 
 % 定义参与者
-\include{people}
+\input{people}
 
 % ===============封面===============
 
@@ -125,25 +134,33 @@
   % {\footnotesize (截至\today)}
   % {\footnotesize (2024年全)}
   {\footnotesize (2024年12月至2025年11月)}
+
+
+
 \end{titlepage}
+
+\cleardoublepage
+
+% ===============目录===============
 
 \pagenumbering{roman} % 页码重置为阿拉伯数字
 \setcounter{page}{1}   % 从第1页开始编号
-
-% ===============目录===============
 
 \section{目录}
 % NOTE: 为了将页数凑成4的倍数 目录可以隐藏
 \tableofcontents % 添加目录
 
-\newpage
-
 % ===============前言===============
 
-% 参与者头像合影
-\include{avatars}
-
 \newpage
+% 参与者头像合影
+\section{主要贡献者}
+{\vspace{-2ex} \centering \small(2024年起, 按首次收录时间排序) \par}
+\hspace{1em}
+
+\input{avatars}
+
+\cleardoublepage
 
 % ===============正文===============
 
@@ -151,25 +168,26 @@
 \setcounter{page}{1}   % 从第1页开始编号
 
 \section{2024}
-% \input{2024}f
+% \input{2024}
 \input{2024_12}
 
-\newpage
-\section{2025}
-\input{2025}
+% \newpage
+% \section{2025}
+% % \input{2025}
+
+\cleardoublepage
 
 % ===============封底===============
 
+%  封底内侧（左页，必须空白 & 无页码）
+\thispagestyle{empty}
+\null
+
+%  封底（右页）
 \newpage
-\pagenumbering{gobble} % Disable page numbering
-
-% 空页 用于页数凑整
-% \null
-% \newpage
-
+\thispagestyle{empty}
 \null
 \vfill
-
 \begin{quote}
     \centering
     感谢各位群友贡献的聊天记录.
