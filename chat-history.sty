@@ -7,6 +7,8 @@
 \RequirePackage{tikz}
 \RequirePackage{calc} % Required for width calculations
 \RequirePackage{needspace}
+\RequirePackage{setspace}
+
 \usetikzlibrary{fit}
 \usetikzlibrary{calc}
 
@@ -73,11 +75,11 @@
                 % Long text: use text width
                 \node[anchor=north east,rounded corners=0.2cm,fill={#4!20},
                 text=black,align=left,inner sep=0.7em,
-                text width={\dimexpr\textwidth-2.9cm\relax}] at (-0.7cm,0cm) {##1};
+                text width={\dimexpr\textwidth-2.9cm\relax}] at (-0.7cm,0cm) {\normalsize##1};
             \else
                 % Short text: fit naturally
                 \node[anchor=north east,rounded corners=0.2cm,fill={#4!20},
-                text=black,align=left,inner sep=0.7em] at (-0.7cm,0cm) {##1};
+                text=black,align=left,inner sep=0.7em] at (-0.7cm,0cm) {\normalsize##1};
             \fi
         \end{tikzpicture}%
         }
@@ -86,36 +88,58 @@
     }
 }
 
-\newcommand{\context}[1]{%
-  \par\noindent
-  \vspace{0.6ex}%
-  \begingroup
-    \setlength{\parindent}{0pt}%
-    \setlength{\parskip}{0pt}%
-    \color{gray}%
-    \small
-    % ---- 用 makebox 强制占满 textwidth 并居中 ----
-    \makebox[\textwidth][c]{%
-      \begin{tikzpicture}[baseline=(text.north)]
-        % ---- 中间文字块：固定宽度，自动换行 ----
-        \node (text) [
-          text=gray,
-          align=left,
-          inner sep=0pt,
-          text width={\dimexpr\textwidth-2.4cm}
-        ] {#1};
+% context
 
-        % ---- 左右实心圆：对称贴在文字块两侧 ----
-        \fill[lightgray]
-          ($(text.west)+(-0.45cm,0ex)$) circle (0.125cm);
-        \fill[lightgray]
-          ($(text.east)+( 0.45cm,0ex)$) circle (0.125cm);
-      \end{tikzpicture}%
+\newlength{\contexttextlen}
+
+\newcommand{\context}[1]{%
+    \settowidth{\contexttextlen}{\footnotesize #1}%
+    \def\contextmaxwidth{\dimexpr\textwidth-2.8cm\relax}%
+    
+    \makebox[\textwidth][c]{%
+        \begin{tikzpicture}[baseline=(current bounding box.north)]
+            \ifdim\contexttextlen>\contextmaxwidth
+                \node[
+                    anchor=north,
+                    rounded corners=0.2cm,
+                    fill=black!4,
+                    inner xsep=0.5em,
+                    inner ysep=0.35em,
+                    text width=\contextmaxwidth,
+                    align=left,
+                    text=gray
+                ] at (0,0) {%
+                    \parbox{\textwidth}{%
+                        \footnotesize
+                        \baselineskip=9pt
+                        \parskip=0pt
+                        #1
+                    }%
+                };
+            \else
+                \node[
+                    anchor=north,
+                    rounded corners=0.2cm,
+                    fill=black!4,
+                    inner xsep=0.5em,
+                    inner ysep=0.35em,
+                    align=left,
+                    text=gray
+                ] at (0,0) {%
+                    \parbox{\contexttextlen}{%
+                        \footnotesize
+                        \baselineskip=9pt
+                        \parskip=0pt
+                        #1
+                    }%
+                };
+            \fi
+        \end{tikzpicture}%
+        
     }%
-  \endgroup
-  \par
-  \vspace{0.6ex}%
+    \par\vspace{0.5ex}%
 }
+
 
 \setlength{\avatarvskip}{0.5ex} % 0.8cm - height of tikz
 
@@ -133,7 +157,7 @@
     \end{scope}
 
     % 名字：灰色文本，向右偏移 0.4cm
-    \node[anchor=west,text=gray] at ($(avatar.east)+(0.4cm,0)$) {#2};
+    \node[anchor=west,text=black] at ($(avatar.east)+(0.4cm,0)$) {#2};
   \end{tikzpicture}%
   \par
   \vspace{\avatarvskip}
