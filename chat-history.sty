@@ -14,8 +14,8 @@
 \newlength{\avatarvskip}
 
 % Define avatar and chat commands
-% |    avatar     | bubble           |
-% | 0.5cm | 0.7cm | \textwidth-2.4cm |
+% | avatar | gap   | bubble           | blank |
+% | 1.0cm  | 0.2cm | \textwidth-2.4cm | 1.2cm |
 \newcommand{\newchatperson}[4]{%
     \expandafter\newcommand\csname #1\endcsname[1]{%
         % Measure the text width
@@ -94,15 +94,23 @@
     \setlength{\parskip}{0pt}%
     \color{gray}%
     \small
-    \hbox{%
-      % ----- 左侧灰色粗空心圆（基线对齐） -----
-      \tikz[baseline=-0.7ex]%
-        \draw[lightgray,fill] (0,0) circle (0.7ex);%
-      \hspace{1em}%
-      % ----- 右侧正文（自动换行，顶部对齐） -----
-      \parbox[t]{\dimexpr\linewidth-2.3em\relax}{%
-        #1%
-      }%
+    % ---- 用 makebox 强制占满 textwidth 并居中 ----
+    \makebox[\textwidth][c]{%
+      \begin{tikzpicture}[baseline=(text.north)]
+        % ---- 中间文字块：固定宽度，自动换行 ----
+        \node (text) [
+          text=gray,
+          align=left,
+          inner sep=0pt,
+          text width={\dimexpr\textwidth-2.4cm}
+        ] {#1};
+
+        % ---- 左右实心圆：对称贴在文字块两侧 ----
+        \fill[lightgray]
+          ($(text.west)+(-0.45cm,0ex)$) circle (0.125cm);
+        \fill[lightgray]
+          ($(text.east)+( 0.45cm,0ex)$) circle (0.125cm);
+      \end{tikzpicture}%
     }%
   \endgroup
   \par
