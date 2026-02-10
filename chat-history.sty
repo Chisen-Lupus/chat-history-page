@@ -15,6 +15,171 @@
 \newlength{\textlen}
 \newlength{\avatarvskip}
 
+
+
+
+% ---------- User profile system ----------
+\RequirePackage{pgfkeys}
+
+\pgfkeys{
+  /chatuser/.is family,
+  /chatuser,
+  id/.initial     = {},
+  avatar/.initial = {},
+  name/.initial   = {},
+  color/.initial  = black,
+}
+
+% \NewChatUser{jg}{avatar/jg.jpg}{花椒果汁}{olive}
+\newcommand{\NewChatUser}[4]{%
+  \ifcsname chatuser@#1@name\endcsname
+    \PackageWarning{chat-history}
+      {Chat user `#1' redefined}%
+  \fi
+  % #1 = id, #2 = avatar, #3 = name, #4 = color
+  \expandafter\def\csname chatuser@#1@avatar\endcsname{#2}%
+  \expandafter\def\csname chatuser@#1@name\endcsname{#3}%
+  \expandafter\def\csname chatuser@#1@color\endcsname{#4}%
+}
+
+% \ChatUserGet{jg}{avatar}
+% \ChatUserGet{jg}{name}
+% \ChatUserGet{jg}{color}
+\newcommand{\ChatUserGet}[2]{%
+  \csname chatuser@#1@#2\endcsname
+}
+
+
+% --- chat bubble ---
+
+\newlength{\chat@textlen}
+
+% \ChatL{jg}{好专业，怕星星拍出来看不清还在背后加绿幕}
+\newcommand{\ChatL}[2]{%
+    % #1 = id, #2 = text
+    \settowidth{\textlen}{#2}
+        
+    \makebox[\textwidth][l]{%
+    \begin{tikzpicture}[baseline=(current bounding box.north)]
+        % Avatar
+        \begin{scope}
+            \clip (0,0) circle(0.5cm);
+            \node[anchor=center,inner sep=0pt,minimum size=1cm] at (0,0)
+              {\includegraphics[
+                width=1cm,height=1cm,keepaspectratio
+              ]{\ChatUserGet{#1}{avatar}}};
+        \end{scope}
+
+        % Name (ABSOLUTE, same point as bubble)
+        \node[anchor=south west,text=gray]
+          at (0.7cm,0cm)
+          {{\small\ChatUserGet{#1}{name}}};
+
+        % Bubble
+        \ifdim\textlen>\dimexpr\textwidth-2.9cm\relax
+            \node[
+              anchor=north west,
+              rounded corners=0.2cm,
+              fill={\ChatUserGet{#1}{color}!20},
+              text=black,
+              align=left,
+              inner sep=0.7em,
+              text width=\dimexpr\textwidth-2.9cm\relax
+            ] at (0.7cm,0cm) {#2};
+        \else
+            \node[
+              anchor=north west,
+              rounded corners=0.2cm,
+              fill={\ChatUserGet{#1}{color}!20},
+              text=black,
+              align=left,
+              inner sep=0.7em
+            ] at (0.7cm,0cm) {#2};
+        \fi
+    \end{tikzpicture}%
+    }%
+    \par
+    \vspace{1ex}
+}
+
+% \ChatR{cx}{啊啊果然}
+\newcommand{\ChatR}[2]{%
+    % #1 = id, #2 = text
+    \settowidth{\textlen}{#2}
+        
+    \makebox[\textwidth][r]{%
+    \begin{tikzpicture}[baseline=(current bounding box.north)]
+        % Avatar
+        \begin{scope}
+            \clip (0,0) circle(0.5cm);
+            \node[anchor=center,inner sep=0pt,minimum size=1cm] at (0,0)
+              {\includegraphics[
+                width=1cm,height=1cm,keepaspectratio
+              ]{\ChatUserGet{#1}{avatar}}};
+        \end{scope}
+
+        % Name (ABSOLUTE)
+        \node[anchor=south east,text=gray]
+          at (-0.7cm,0cm)
+          {{\small\ChatUserGet{#1}{name}}};
+
+        % Bubble
+        \ifdim\textlen>\dimexpr\textwidth-2.9cm\relax
+            \node[
+              anchor=north east,
+              rounded corners=0.2cm,
+              fill={\ChatUserGet{#1}{color}!20},
+              text=black,
+              align=left,
+              inner sep=0.7em,
+              text width=\dimexpr\textwidth-2.9cm\relax
+            ] at (-0.7cm,0cm) {\normalsize#2};
+        \else
+            \node[
+              anchor=north east,
+              rounded corners=0.2cm,
+              fill={\ChatUserGet{#1}{color}!20},
+              text=black,
+              align=left,
+              inner sep=0.7em
+            ] at (-0.7cm,0cm) {\normalsize#2};
+        \fi
+    \end{tikzpicture}%
+    }%
+    \par
+    \vspace{1ex}
+}
+
+
+% --- Avatar in line ---
+
+% \AvatarInline{jg}
+\newcommand{\AvatarInline}[1]{%
+  \noindent
+  \begin{tikzpicture}[baseline={(avatar.base)}]
+    \node[inner sep=0pt] (avatar) at (0,0) {};
+
+    \begin{scope}
+      \clip (avatar) circle (0.3cm);
+      \node at (avatar)
+        {\includegraphics[
+          width=0.6cm,height=0.6cm,keepaspectratio
+        ]{\ChatUserGet{#1}{avatar}}};
+    \end{scope}
+
+    \node[anchor=west,text=black]
+      at ($(avatar.east)+(0.4cm,0)$)
+      {\ChatUserGet{#1}{name}};
+  \end{tikzpicture}%
+  \par\vspace{0.5ex}%
+}
+
+
+
+
+
+
+
 % Define avatar and chat commands
 % | avatar | gap   | bubble           | blank |
 % | 1.0cm  | 0.2cm | \textwidth-2.4cm | 1.2cm |

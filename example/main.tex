@@ -31,18 +31,24 @@
 ]
 
 \setCJKmainfont{NotoSansSC-VariableFont_wght.ttf}[
+  % 消除 CJK italic/slanted warning
+  UprightFont = *,
+  ItalicFont  = *,
+  SlantedFont = *,
   Renderer=HarfBuzz,
   Path=fonts/, % 末尾保留斜杠
   UprightFeatures    = {Weight=400},  % Regular
   BoldFont           = {NotoSansSC-VariableFont_wght.ttf},
   BoldFeatures       = {Weight=700},  % Bold
 ]
+% 消除 ctex monofont warning
+\setCJKmonofont{NotoSansSC-VariableFont_wght.ttf}
 
 \usepackage{fontspec} % Enables font customization
 
 \newfontfamily\emojifont{NotoColorEmoji-noflags.ttf}[
   Renderer=HarfBuzz,
-  Path = fonts/, % 若字体放在 fonts/ 目录下，否则可省略
+  Path = fonts/, % 若字体放在 fonts/ 目录下, 否则可省略
   UprightFeatures = {RawFeature={+colr;+emoji;palette=0}}, % 启用彩色渲染
   Extension = .ttf,
 ]
@@ -123,9 +129,7 @@
 % 聊天记录样式
 \usepackage{chat-history}
 
-
-
-% ===============正文===============
+% ===============正文==========================================================
 
 \begin{document}
 
@@ -142,7 +146,7 @@
     \node[anchor=center,inner sep=0pt,minimum size=1cm] (avatar) at (0,0)
     {\includegraphics[width=4cm,height=4cm,keepaspectratio]{avatar/group.jpg}};
   \end{tikzpicture}\\[1cm]
-  {\Huge\bfseries ``弦狼实验室''}\\[0.5cm]
+  {\Huge\bfseries ``弦狼实验室''}\\[1ex]
   {\Huge\bfseries 群年度冷笑话大全}
 
   \vspace*{6cm}
@@ -152,55 +156,7 @@
   % {\footnotesize (2024年全)}
   {\footnotesize (2024年12月至2025年11月)}
 
-\begin{tikzpicture}[remember picture, overlay]
-\begin{scope}[shift={(current page.north west)}]
-\node[anchor=north west,opacity=0.1,rotate=0] at (8.00pt,-8.00pt){{\fontsize{64.88pt}{77.85pt}\selectfont\addfontfeatures{LetterSpace=-5}花椒果汁}};
-\node[anchor=north west,opacity=0.1,rotate=0] at (8.00pt,-312.00pt){{\fontsize{33.07pt}{39.69pt}\selectfont\addfontfeatures{LetterSpace=-5}雷尔想吃电弧星}};
-\node[anchor=north west,opacity=0.1,rotate=0] at (8.00pt,-68.00pt){{\fontsize{22.52pt}{27.02pt}\selectfont\addfontfeatures{LetterSpace=-5}Solomentseva（K/RKZ）}};
-\node[anchor=north west,opacity=0.1,rotate=0] at (8.00pt,-344.00pt){{\fontsize{39.15pt}{46.97pt}\selectfont\addfontfeatures{LetterSpace=-5}阿猫的猫}};
-\node[anchor=north west,opacity=0.1,rotate=0] at (8.00pt,-384.00pt){{\fontsize{40.60pt}{48.72pt}\selectfont\addfontfeatures{LetterSpace=-5}奥斯虎}};
-\node[anchor=north west,opacity=0.1,rotate=0] at (168.00pt,-344.00pt){{\fontsize{48.84pt}{58.61pt}\selectfont\addfontfeatures{LetterSpace=-5}节牧}};
-\node[anchor=north west,opacity=0.1,rotate=0] at (132.00pt,-392.00pt){{\fontsize{39.15pt}{46.97pt}\selectfont\addfontfeatures{LetterSpace=-5}Simone}};
-\node[anchor=north west,opacity=0.1,rotate=0] at (8.00pt,-424.00pt){{\fontsize{35.49pt}{42.59pt}\selectfont\addfontfeatures{LetterSpace=-5}雷狼狼}};
-\node[anchor=north west,opacity=0.1,rotate=0] at (116.00pt,-424.00pt){{\fontsize{29.97pt}{35.96pt}\selectfont\addfontfeatures{LetterSpace=-5}晴天赤弦}};
-\node[anchor=north west,opacity=0.1,rotate=0] at (8.00pt,-508.00pt){{\fontsize{22.52pt}{27.02pt}\selectfont\addfontfeatures{LetterSpace=-5}Night Aurora}};
-\node[anchor=north west,opacity=0.1,rotate=0] at (8.00pt,-96.00pt){{\fontsize{41.26pt}{49.51pt}\selectfont\addfontfeatures{LetterSpace=-5}夜夜}};
-\node[anchor=north west,opacity=0.1,rotate=0] at (8.00pt,-136.00pt){{\fontsize{41.26pt}{49.51pt}\selectfont\addfontfeatures{LetterSpace=-5}莱森}};
-\node[anchor=north west,opacity=0.1,rotate=0] at (8.00pt,-176.00pt){{\fontsize{41.88pt}{50.26pt}\selectfont\addfontfeatures{LetterSpace=-5}雪风}};
-\node[anchor=north west,opacity=0.1,rotate=0] at (8.00pt,-460.00pt){{\fontsize{25.60pt}{30.72pt}\selectfont\addfontfeatures{LetterSpace=-5}白貂Akirua}};
-\node[anchor=north west,opacity=0.1,rotate=0] at (176.00pt,-456.00pt){{\fontsize{38.34pt}{46.01pt}\selectfont\addfontfeatures{LetterSpace=-5}金桔}};
-\node[anchor=north west,opacity=0.1,rotate=0] at (140.00pt,-508.00pt){{\fontsize{25.60pt}{30.72pt}\selectfont\addfontfeatures{LetterSpace=-5}吃鱼的猫}};
-\node[anchor=north west,opacity=0.1,rotate=0] at (8.00pt,-216.00pt){{\fontsize{35.49pt}{42.59pt}\selectfont\addfontfeatures{LetterSpace=-5}纳维}};
-\node[anchor=north west,opacity=0.1,rotate=0] at (8.00pt,-536.00pt){{\fontsize{35.49pt}{42.59pt}\selectfont\addfontfeatures{LetterSpace=-5}龙羽}};
-\node[anchor=north west,opacity=0.1,rotate=0] at (80.00pt,-536.00pt){{\fontsize{22.52pt}{27.02pt}\selectfont\addfontfeatures{LetterSpace=-5}乙酰CoA}};
-\node[anchor=north west,opacity=0.1,rotate=0] at (80.00pt,-216.00pt){{\fontsize{18.18pt}{21.82pt}\selectfont\addfontfeatures{LetterSpace=-5}大镇做不出题家}};
-\node[anchor=north west,opacity=0.1,rotate=0] at (168.00pt,-536.00pt){{\fontsize{18.18pt}{21.82pt}\selectfont\addfontfeatures{LetterSpace=-5}Husky Wang}};
-\node[anchor=north east,opacity=0.1,rotate=90] at (216.00pt,-96.00pt){{\fontsize{31.63pt}{37.96pt}\selectfont\addfontfeatures{LetterSpace=-5}夜星}};
-\node[anchor=north west,opacity=0.1,rotate=0] at (80.00pt,-560.00pt){{\fontsize{31.63pt}{37.96pt}\selectfont\addfontfeatures{LetterSpace=-5}Mark}};
-\node[anchor=north west,opacity=0.1,rotate=0] at (148.00pt,-560.00pt){{\fontsize{18.18pt}{21.82pt}\selectfont\addfontfeatures{LetterSpace=-5}光锋-ZH9c418}};
-\node[anchor=north west,opacity=0.1,rotate=0] at (8.00pt,-252.00pt){{\fontsize{22.52pt}{27.02pt}\selectfont\addfontfeatures{LetterSpace=-5}小郊狼}};
-\node[anchor=north east,opacity=0.1,rotate=90] at (248.00pt,-96.00pt){{\fontsize{18.18pt}{21.82pt}\selectfont\addfontfeatures{LetterSpace=-5}一罐儿七喜}};
-\node[anchor=north west,opacity=0.1,rotate=0] at (216.00pt,-184.00pt){{\fontsize{25.60pt}{30.72pt}\selectfont\addfontfeatures{LetterSpace=-5}棕汪}};
-\node[anchor=north west,opacity=0.1,rotate=0] at (216.00pt,-212.00pt){{\fontsize{22.52pt}{27.02pt}\selectfont\addfontfeatures{LetterSpace=-5}万相}};
-\node[anchor=north east,opacity=0.1,rotate=90] at (252.00pt,-424.00pt){{\fontsize{22.52pt}{27.02pt}\selectfont\addfontfeatures{LetterSpace=-5}yuer.}};
-\node[anchor=north west,opacity=0.1,rotate=0] at (232.00pt,-236.00pt){{\fontsize{22.52pt}{27.02pt}\selectfont\addfontfeatures{LetterSpace=-5}Np}};
-\node[anchor=north west,opacity=0.1,rotate=0] at (8.00pt,-488.00pt){{\fontsize{10.81pt}{12.97pt}\selectfont\addfontfeatures{LetterSpace=-5}陵川飞航在线}};
-\node[anchor=north west,opacity=0.1,rotate=0] at (8.00pt,-572.00pt){{\fontsize{10.81pt}{12.97pt}\selectfont\addfontfeatures{LetterSpace=-5}星尘stardust}};
-\node[anchor=north west,opacity=0.1,rotate=0] at (8.00pt,-276.00pt){{\fontsize{18.18pt}{21.82pt}\selectfont\addfontfeatures{LetterSpace=-5}纳尔}};
-\node[anchor=north west,opacity=0.1,rotate=0] at (236.00pt,-312.00pt){{\fontsize{18.18pt}{21.82pt}\selectfont\addfontfeatures{LetterSpace=-5}棋山}};
-\node[anchor=north west,opacity=0.1,rotate=0] at (132.00pt,-456.00pt){{\fontsize{18.18pt}{21.82pt}\selectfont\addfontfeatures{LetterSpace=-5}阿寻}};
-\node[anchor=north west,opacity=0.1,rotate=0] at (8.00pt,-296.00pt){{\fontsize{18.18pt}{21.82pt}\selectfont\addfontfeatures{LetterSpace=-5}Dan}};
-\node[anchor=north west,opacity=0.1,rotate=0] at (216.00pt,-160.00pt){{\fontsize{10.81pt}{12.97pt}\selectfont\addfontfeatures{LetterSpace=-5}汉广}};
-\node[anchor=north west,opacity=0.1,rotate=0] at (216.00pt,-172.00pt){{\fontsize{10.81pt}{12.97pt}\selectfont\addfontfeatures{LetterSpace=-5}落雨}};
-\node[anchor=north west,opacity=0.1,rotate=0] at (232.00pt,-264.00pt){{\fontsize{10.81pt}{12.97pt}\selectfont\addfontfeatures{LetterSpace=-5}薏仁}};
-\node[anchor=north west,opacity=0.1,rotate=0] at (236.00pt,-332.00pt){{\fontsize{10.81pt}{12.97pt}\selectfont\addfontfeatures{LetterSpace=-5}诺禾}};
-\node[anchor=north west,opacity=0.1,rotate=0] at (252.00pt,-476.00pt){{\fontsize{10.81pt}{12.97pt}\selectfont\addfontfeatures{LetterSpace=-5}岛岛}};
-\node[anchor=north west,opacity=0.1,rotate=0] at (252.00pt,-488.00pt){{\fontsize{10.81pt}{12.97pt}\selectfont\addfontfeatures{LetterSpace=-5}陌白}};
-\node[anchor=north west,opacity=0.1,rotate=0] at (216.00pt,-492.00pt){{\fontsize{10.81pt}{12.97pt}\selectfont\addfontfeatures{LetterSpace=-5}啸黑}};
-\node[anchor=north west,opacity=0.1,rotate=0] at (244.00pt,-500.00pt){{\fontsize{10.81pt}{12.97pt}\selectfont\addfontfeatures{LetterSpace=-5}鹿-θ}};
-\node[anchor=north west,opacity=0.1,rotate=0] at (264.00pt,-68.00pt){{\fontsize{10.81pt}{12.97pt}\selectfont\addfontfeatures{LetterSpace=-5}杰}};
-\end{scope}
-\end{tikzpicture}
+
 
 \end{titlepage}
 
@@ -220,7 +176,7 @@
 \chapter*{前言}
 \addcontentsline{toc}{chapter}{前言}
 
-本文以年份为单元，收录了群内成员在群聊中发表的冷笑话记录.
+本文以年份为单元, 收录了群内成员在群聊中发表的冷笑话记录.
 
 \vspace{1ex}
 
@@ -228,8 +184,9 @@
 
 \begin{itemize}
   \setlength{\itemsep}{0.3em}
-  \item 按首次出现年份归档，每年独立成章.
-  \item 仅收录文本形式的冷笑话.
+  % \item 按首次出现年份归档, 每年独立成章.
+  \item 仅收录群友原创的冷笑话, 转发的不算.
+  \item 所有收录的冷笑话和背景将被转换为纯文本形式.
   \item 不收录荤段子与地狱笑话.
 \end{itemize}
 
@@ -238,8 +195,8 @@
 \begin{itemize}
   \setlength{\itemsep}{0.3em}
   \item 本书不要求从头至尾顺序阅读.
-  \item 可按年份翻阅，或随机翻开任意一页.
-  \item 若连续阅读产生不适，请立即合上本书. 作者对执意阅读可能导致的冻伤事件概不负责.
+  \item 可按年份翻阅, 或随机翻开任意一页.
+  \item 若连续阅读产生不适, 请立即合上本书. 作者对执意阅读可能导致的冻伤事件概不负责.
 \end{itemize}
 
 \textbf{关于本文}
@@ -254,18 +211,16 @@
 \setlength{\rightskip}{0pt}
 
 \vfill
-\begin{center}
-\scriptsize \today
-\end{center}
+\hfill \today
 
 
-% ===============参与者头像合影===============
+% ===========参与者头像合影===========
 
 \newpage
 \chapter*{主要贡献者}
 \addcontentsline{toc}{chapter}{主要贡献者}
 {\vspace{-2ex} \centering \small(2024年起, 按首次收录时间排序) \par}
-\hspace{1em}
+\vspace{1em}
 \input{avatars}
 
 % ===============正文===============
@@ -284,7 +239,7 @@
 
 \backmatter
 
-%  封底内侧（左页，必须空白 & 无页码）
+%  封底内侧（左页, 必须空白 & 无页码）
 \thispagestyle{empty}
 \null
 
