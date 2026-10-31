@@ -8,6 +8,7 @@
 \RequirePackage{calc} % Required for width calculations
 \RequirePackage{needspace}
 \RequirePackage{setspace}
+\RequirePackage{eso-pic}
 
 \usetikzlibrary{fit}
 \usetikzlibrary{calc}
@@ -175,8 +176,36 @@
 }
 
 
+\newcommand{\ChatBgText}[9][]{%
+  % #1 [optional] color
+  % #2 user id
+  % #3 x (pt)
+  % #4 y (pt)
+  % #5 fontsize (pt)
+  % #6 rotate (deg)
+  % #7 opacity
+  % #8 anchor
+  % #9 text
 
+  % decide color
+  \def\ChatBgColor{#1}%
+  \ifx\ChatBgColor\empty
+    \def\ChatBgColor{\ChatUserGet{#2}{color}}%
+  \fi
 
+  \node[
+    anchor=#8,
+    opacity=#7,
+    rotate=#6,
+    text=\ChatBgColor,
+    inner sep=0pt,
+    outer sep=0pt
+  ] at (#3pt,#4pt) {{
+    \fontsize{#5pt}{#5pt}\selectfont
+    \addfontfeatures{LetterSpace=-5}%
+    #9
+  }};
+}
 
 
 

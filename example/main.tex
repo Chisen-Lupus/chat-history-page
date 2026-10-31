@@ -146,8 +146,18 @@
     \node[anchor=center,inner sep=0pt,minimum size=1cm] (avatar) at (0,0)
     {\includegraphics[width=4cm,height=4cm,keepaspectratio]{avatar/group.jpg}};
   \end{tikzpicture}\\[1cm]
-  {\Huge\bfseries ``弦狼实验室''}\\[1ex]
-  {\Huge\bfseries 群年度冷笑话大全}
+\begin{tikzpicture}
+\node {\Huge\bfseries ``弦狼实验室''};
+\end{tikzpicture}
+% there must be an empty line and a vspace of >=1ex to separate two lines into 2 bbox
+
+\vspace*{1ex}
+\begin{tikzpicture}
+\node {\Huge\bfseries 群年度冷笑话大全};
+\end{tikzpicture}
+
+% \parbox{\textwidth}{\centering\Huge\bfseries 群年度冷笑话大全}
+
 
   \vspace*{6cm}
   \textperiodcentered~2025~\textperiodcentered \\
@@ -156,7 +166,7 @@
   % {\footnotesize (2024年全)}
   {\footnotesize (2024年12月至2025年11月)}
 
-
+  \input{wordcloud}
 
 \end{titlepage}
 
@@ -183,17 +193,18 @@
 \textbf{收录原则}
 
 \begin{itemize}
-  \setlength{\itemsep}{0.3em}
+  \setlength{\itemsep}{0.1em}
   % \item 按首次出现年份归档, 每年独立成章.
   \item 仅收录群友原创的冷笑话, 转发的不算.
-  \item 所有收录的冷笑话和背景将被转换为纯文本形式.
-  \item 不收录荤段子与地狱笑话.
+  \item 所有内容和上下文将被转换为纯文本形式. 除了纠正错别字以外尽可能忠于原文. 对于图片等非文本内容, 将以文字描述的方式呈现.
+  \item 不收录低质量冷笑话, 政治笑话, 荤段子, 地狱笑话; 偶尔收录抽象话. 不接受分类收录请求. 
+  \item 收录原则的最终解释权归群主所有. 不接受群友的任何质疑和申诉.
 \end{itemize}
 
 \textbf{阅读建议}
 
 \begin{itemize}
-  \setlength{\itemsep}{0.3em}
+  \setlength{\itemsep}{0.1em}
   \item 本书不要求从头至尾顺序阅读.
   \item 可按年份翻阅, 或随机翻开任意一页.
   \item 若连续阅读产生不适, 请立即合上本书. 作者对执意阅读可能导致的冻伤事件概不负责.
@@ -202,7 +213,7 @@
 \textbf{关于本文}
 
 \begin{itemize}
-  \setlength{\itemsep}{0.3em}
+  \setlength{\itemsep}{0.1em}
   \item 本文由 \LaTeX{} 编写.
   \item 源代码可访问\url{\gitremote}
 \end{itemize}
@@ -211,7 +222,7 @@
 \setlength{\rightskip}{0pt}
 
 \vfill
-\hfill \today
+\hfill 最后编译于\today
 
 
 % ===========参与者头像合影===========
