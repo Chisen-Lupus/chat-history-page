@@ -50,6 +50,13 @@
   \csname chatuser@#1@#2\endcsname
 }
 
+% Mention a registered user using the same name as their chat bubbles.
+% The trailing control space separates the name from the message text.
+% Example: \ChatL{jg}{\ChatMention{xf}因为恐鸟是存在的}
+\newcommand{\ChatMention}[1]{%
+  @\ChatUserGet{#1}{name}\ %
+}
+
 
 % --- chat bubble ---
 
