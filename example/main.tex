@@ -17,6 +17,9 @@
 % 字体设置
 
 \usepackage[fontset=none]{ctex}
+% 防止国旗字符被中文字体接管
+\ltjdefcharrange{100}{"1F1E6-"1F1FF}
+\ltjsetparameter{jacharrange={-100}}
 
 \setmainfont{NotoSans-VariableFont_wdth,wght.ttf}[
   Renderer=HarfBuzz,
@@ -46,7 +49,9 @@
 
 \usepackage{fontspec} % Enables font customization
 
-\newfontfamily\emojifont{NotoColorEmoji-noflags.ttf}[
+\newfontfamily\emojifont{NotoColorEmoji.ttf}[
+% \newfontfamily\emojifont{NotoColorEmoji-noflags.ttf}[
+% \newfontfamily\emojifont{NotoColorEmoji-Regular.ttf}[
   Renderer=HarfBuzz,
   Path = fonts/, % 若字体放在 fonts/ 目录下, 否则可省略
   UprightFeatures = {RawFeature={+colr;+emoji;palette=0}}, % 启用彩色渲染
@@ -117,14 +122,16 @@
 \usepackage{xurl}
 
 \usepackage{shellesc} % LaTeX 2020+ 标准
-\newcommand{\gitremote}{%
-  \directlua{
-    local h = io.popen("git remote get-url origin")
-    local s = h:read("*l") or ""
-    h:close()
-    tex.sprint(s)
-  }%
-}
+\usepackage{worldflags}
+% \newcommand{\gitremote}{%
+%   \directlua{
+%     local h = io.popen("git remote get-url origin")
+%     local s = h:read("*l") or ""
+%     h:close()
+%     tex.sprint(s)
+%   }%
+% }
+\newcommand{\gitremote}{https://github.com/Chisen-Lupus/chat-history-page}
 
 % 聊天记录样式
 \usepackage{chat-history}
